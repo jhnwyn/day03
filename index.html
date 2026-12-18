@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community Maker Lab — Estimate Challenge</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+<header><p class="eyebrow">WEB DEVELOPMENT NC III · WEEK 19</p><h1>Community Maker Lab — Estimate Challenge</h1><p>Day 3 • Render data, select an activity, validate attendees and calculate an estimate</p></header>
+<main>
+<section class="panel instructions">
+<p class="eyebrow">Student activity · Day 3 · 100 points</p><h2>Mission: Build a Maker Lab estimate preview</h2>
+<p>The teacher's original example used a workshop planner. This challenge uses a <strong>Community Maker Lab</strong> with different activity names, fees, availability limits, and an optional <strong>materials pack costing PHP 25 per person</strong>. Use the same programming logic, but write your own <code>app.js</code> and <code>activities.json</code>.</p>
+<ol>
+<li><strong>Create the JSON:</strong> Type exactly three activity objects using the reference table below. Keys: <code>id</code>, <code>title</code>, <code>feeCentavos</code>, <code>schedule</code>, <code>venue</code>, <code>seats</code>.</li>
+<li><strong>Load the JSON:</strong> Use one <code>async</code> Load button handler with <code>fetch("activities.json")</code>, <code>response.ok</code>, <code>response.json()</code>, and <code>try/catch/finally</code>. Disable Load while loading; enable it in <code>finally</code>.</li>
+<li><strong>Render:</strong> Clear and rebuild <code>#activity-list</code> with an <code>li</code> for each record, showing activity title, peso price, schedule, and venue.</li>
+<li><strong>Choose:</strong> Clear and rebuild the dropdown. Add a default “Select an activity” option. Set option <code>value</code> to the stable ID. Disable the activity with zero seats. Never repeat options after reloading.</li>
+<li><strong>Validate:</strong> Check nonempty group, basic email format, selected activity, and a whole attendee count from 1 to the smaller of 6 and the activity seat limit. Reject empty, decimal, negative, <code>02</code>, and <code>1e2</code> attendee inputs.</li>
+<li><strong>Estimate:</strong> Multiply attendees by the current activity fee plus PHP 25 per attendee when the materials checkbox is checked. Show activity, attendee count, group, and PHP total. Use a browser-only preview; no actual enrollment.</li>
+<li><strong>Keep the result current:</strong> Clear the estimate whenever any input, selected activity, or materials checkbox changes. Show an error near the invalid field and focus it.</li>
+<li><strong>Demonstrate:</strong> Predict, run, record tests, then change Mini Robotics Lab from 12000 to 13000 centavos and retest two attendees with materials.</li>
+</ol>
+<p class="note"><strong>Do not use yet:</strong> localStorage, database operations, Node.js, real bookings, external APIs, advanced array methods, or new helper-function frameworks. These are outside this Day 3 task.</p>
+<h3>Copy these values into your blank <code>activities.json</code></h3>
+<div class="table-wrap"><table><thead><tr><th>ID</th><th>Title</th><th>Fee (centavos)</th><th>Schedule</th><th>Venue</th><th>Seat limit</th></tr></thead><tbody><tr><td>robot</td><td>Mini Robotics Lab</td><td>12000</td><td>Friday</td><td>Innovation Room</td><td>5</td></tr><tr><td>pottery</td><td>Clay Art Basics</td><td>7500</td><td>Saturday</td><td>Arts Corner</td><td>3</td></tr><tr><td>print</td><td>Block Printing</td><td>5000</td><td>Sunday</td><td>Craft Hall</td><td>0</td></tr></tbody></table></div>
+<h3>Expected output / checkpoints</h3>
+<div class="table-wrap"><table><thead><tr><th>Action</th><th>Expected result</th></tr></thead><tbody><tr><td>Click Load</td><td>Three entries appear; “Workshops loaded.” is NOT the expected theme-specific text; show “Maker Lab activities loaded.”</td></tr><tr><td>Load twice</td><td>No duplicate list items or options</td></tr><tr><td>Mini Robotics Lab, 2 attendees, materials on</td><td>PHP 290.00</td></tr><tr><td>Clay Art Basics, 3 attendees, no materials</td><td>PHP 225.00</td></tr><tr><td>Clay Art Basics, 4 attendees</td><td>Rejected: seat limit is 3</td></tr><tr><td>Block Printing</td><td>Unavailable; cannot be selected normally</td></tr><tr><td>Change Mini Robotics to 13000, reload, 2 attendees with materials</td><td>PHP 310.00</td></tr><tr><td>Change attendees after an estimate</td><td>Previous estimate disappears</td></tr></tbody></table></div>
+</section><section class="panel"><h2>Live app: Activity catalogue</h2><button id="load" type="button">Load Maker Lab Activities</button><p id="status" class="status" role="status">Click Load Maker Lab Activities to begin.</p><ul id="activity-list"></ul></section>
+<section class="panel"><h2>Group estimate form</h2>
+<form id="estimate-form" novalidate><fieldset id="form-fields" disabled>
+<div class="field"><label for="group-name">Group name</label><input id="group-name" type="text" placeholder="e.g., Team Sparks" required><p id="group-error" class="error"></p></div>
+<div class="field"><label for="contact-email">Contact email</label><input id="contact-email" type="email" placeholder="group@example.com" required><p id="email-error" class="error"></p></div>
+<div class="field"><label for="activity">Choose an activity</label><select id="activity"><option value="">Load activities first</option></select><p id="activity-error" class="error"></p></div>
+<div class="field"><label for="attendees">Attendees (whole number, 1–6)</label><input id="attendees" type="text" inputmode="numeric" placeholder="e.g., 2"><p id="attendees-error" class="error"></p></div>
+<label class="checkbox" for="materials"><input id="materials" type="checkbox"> Add materials pack (+ PHP 25 per attendee)</label>
+<button type="submit">Calculate Maker Lab Estimate</button></fieldset></form>
+<h3>Expected result area</h3><p id="estimate-result" role="status" class="result">Your estimate appears here after calculation.</p><p class="note">Estimate only. This page does not reserve places, contact anyone, or save enrollment data.</p></section></main><footer>Training demonstration only · This site does not submit bookings or payments.</footer></body></html>

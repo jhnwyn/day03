@@ -1,0 +1,28 @@
+
+:root { color-scheme: light; font-family: Inter, system-ui, -apple-system, Segoe UI, Arial, sans-serif; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #f5f7fb; color: #172d44; line-height: 1.55; }
+header { background: #172b4d; color: #fff; padding: 2.5rem max(1.2rem, calc((100vw - 1000px)/2)); }
+header h1 { margin: 0 0 .3rem; font-size: clamp(1.65rem, 4vw, 2.5rem); }
+header p { margin: 0; color: #d6e5fa; max-width: 56rem; }
+main { max-width: 1040px; margin: 1.8rem auto; padding: 0 1.1rem 3rem; display: grid; gap: 1.2rem; }
+.panel { background: #fff; border: 1px solid #e0e5ef; border-radius: 14px; padding: 1.35rem 1.6rem; box-shadow: 0 2px 10px #1d315012; }
+h2 { margin: 0 0 .7rem; color: #213c6d; font-size: 1.25rem; } h3 { margin-top: 1.2rem; }
+.eyebrow { text-transform: uppercase; font-size: .78rem; letter-spacing: .11em; font-weight: 800; color: #26738c; }
+.instructions { border-left: 4px solid #0c8390; }
+code { background: #eff4f8; padding: .12rem .3rem; border-radius: 4px; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; background: #f4f7fa; border: 1px solid #dfe8f2; padding: 1rem; border-radius: 8px; }
+ul, ol { padding-left: 1.45rem; } li { margin: .35rem 0; }
+fieldset { border: 0; padding: 0; min-width: 0; }
+.field { display: grid; gap: .3rem; margin: .8rem 0; }
+label { font-weight: 650; }
+input:not([type=checkbox]), select { border: 1px solid #9baec4; border-radius: 8px; font: inherit; padding: .65rem .8rem; width: 100%; max-width: 550px; background: #fff; color: #152a40; }
+.checkbox { display: flex; gap: .6rem; align-items: center; margin: .9rem 0; }
+button { font: inherit; font-weight: 700; color: #fff; background: #23628b; border: 0; border-radius: 8px; padding: .7rem 1rem; margin: .3rem .45rem .3rem 0; cursor: pointer; }
+button:hover { background: #17476e; } button:disabled, fieldset:disabled button { opacity: .48; cursor: not-allowed; }
+.status, .result { border-radius: 8px; padding: .8rem 1rem; background: #eef4fa; min-height: 2.8rem; }
+.error { color: #b42318; margin: .1rem 0 .35rem; min-height: .8rem; font-size: .9rem; }
+.note { font-size: .88rem; color: #567; }
+.table-wrap { overflow-x: auto; } table { border-collapse: collapse; width: 100%; min-width: 600px; } th, td { border-bottom: 1px solid #dae3ee; padding: .55rem .7rem; text-align: left; vertical-align: top; } th { background: #edf3f9; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; } @media(max-width:760px){.two-col{grid-template-columns:1fr}}
+footer { text-align: center; font-size: .85rem; padding: 1.5rem; color: #567; }
